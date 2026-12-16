@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rakesh S — Data Analyst specialising in business intelligence, marketing analytics and operations reporting using Power BI, SQL and Excel.">
+  <meta property="og:title" content="Rakesh S | Data Analyst">
+  <meta property="og:description" content="Business intelligence, marketing and operations analytics portfolio.">
+  <meta property="og:type" content="website">
+  <title>Rakesh S | Data Analyst Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23162a4a'/%3E%3Cpath d='M7 25V17h4v8zM14 25V7h4v18zM21 25V13h4v12z' fill='white'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #142744;
+      --ink-soft: #243b5c;
+      --text: #344054;
+      --muted: #667085;
+      --blue: #2463b5;
+      --blue-dark: #174b91;
+      --blue-pale: #eaf2fc;
+      --bg: #ffffff;
+      --surface: #f6f8fb;
+      --line: #e2e8f0;
+      --success: #176b52;
+      --radius: 16px;
+      --shadow: 0 12px 34px rgba(20, 39, 68, .07);
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #8bb8f0; outline-offset: 3px; }
+    img { max-width: 100%; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 88px 0; }
+    .section-soft { background: var(--surface); border-block: 1px solid var(--line); }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--blue);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, h4 { color: var(--ink); line-height: 1.2; margin: 0; letter-spacing: -.025em; }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); max-width: 820px; }
+    h2 { font-size: clamp(1.85rem, 3vw, 2.55rem); margin-bottom: 14px; }
+    h3 { font-size: 1.15rem; }
+    p { margin: 12px 0 0; }
+    .section-intro { max-width: 700px; color: var(--muted); margin: 0 0 34px; }
+    .muted { color: var(--muted); }
+    .small { font-size: .9rem; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226,232,240,.9);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: flex-end; gap: 24px; }
+    .brand { color: var(--ink); text-decoration: none; font-weight: 850; letter-spacing: -.03em; font-size: 1.1rem; white-space: nowrap; }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: .91rem; font-weight: 650; }
+    .nav-links a:hover, .nav-links a[aria-current="true"] { color: var(--blue); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--line); background: white; color: var(--ink);
+      border-radius: 9px; padding: 9px 13px; font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .hero { padding: 100px 0 82px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(250px,.65fr); gap: 56px; align-items: center; }
+    .hero h1 span { color: var(--blue); }
+    .hero-copy { position: relative; }
+    .scatter-visual {
+      position: relative;
+      width: min(100%, 430px);
+      height: 42px;
+      margin: 0 0 10px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .scatter-visual .metric-token {
+      position: absolute;
+      top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border: 1px solid #dbe7f5;
+      border-radius: 999px;
+      color: #42658f;
+      background: #f5f9ff;
+      font-size: .67rem;
+      font-weight: 750;
+      letter-spacing: .02em;
+      opacity: 0;
+      animation: metric-converge 2.25s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .scatter-visual .metric-token::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #4c83c2;
+    }
+    .scatter-visual .token-one { left: 2%; --x: 118px; --y: 7px; animation-delay: .05s; }
+    .scatter-visual .token-two { left: 29%; --x: 16px; --y: -7px; animation-delay: .18s; }
+    .scatter-visual .token-three { left: 57%; --x: -92px; --y: 8px; animation-delay: .30s; }
+    .scatter-visual .token-four { left: 80%; --x: -205px; --y: -5px; animation-delay: .42s; }
+    .scatter-visual::after {
+      content: "";
+      position: absolute;
+      left: 7%;
+      right: 8%;
+      top: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, #7ca6d4 18%, #2463b5 85%, transparent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: direction-line .65s ease-out 1.45s both;
+    }
+    .scatter-visual .direction-arrow {
+      position: absolute;
+      right: 7%;
+      top: 13px;
+      width: 12px;
+      height: 12px;
+      border-top: 2px solid var(--blue);
+      border-right: 2px solid var(--blue);
+      transform: rotate(45deg) scale(.5);
+      opacity: 0;
+      animation: arrow-arrive .35s ease-out 1.95s both;
+    }
+    .hero h1 .headline-phrase {
+      display: inline-block;
+      animation: headline-arrive .7s ease-out 1.65s both;
+    }
+    @keyframes metric-converge {
+      0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.82); }
+      18% { opacity: 1; }
+      72% { opacity: .9; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(0, 0) scale(.92); }
+    }
+    @keyframes direction-line {
+      to { transform: scaleX(1); }
+    }
+    @keyframes arrow-arrive {
+      to { opacity: 1; transform: rotate(45deg) scale(1); }
+    }
+    @keyframes headline-arrive {
+      from { opacity: .25; clip-path: inset(0 100% 0 0); }
+      to { opacity: 1; clip-path: inset(0 0 0 0); }
+    }
+    .hero-lead { max-width: 720px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); margin-top: 22px; }
+    .hero-note { display: inline-flex; align-items: center; gap: 9px; color: var(--success); background: #edf8f3; border: 1px solid #d7eee4; border-radius: 999px; padding: 7px 13px; font-size: .83rem; font-weight: 700; margin-bottom: 22px; }
+    .hero-note::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #23966d; }
+    .hero-panel {
+      background: linear-gradient(145deg, #17345b, #245c9e);
+      color: white; border-radius: 22px; padding: 30px; box-shadow: var(--shadow);
+      min-height: 280px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hero-panel .panel-label { color: #c7dbf5; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .hero-panel strong { display: block; color: white; font-size: 2.5rem; line-height: 1.1; margin-top: 8px; }
+    .hero-panel p { color: #e0ebf8; font-size: .94rem; }
+    .panel-bottom { border-top: 1px solid rgba(255,255,255,.22); padding-top: 18px; margin-top: 28px; color: #d5e5f7; font-size: .9rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      min-height: 46px; padding: 0 18px; border-radius: 9px; border: 1px solid var(--line);
+      color: var(--ink); background: white; text-decoration: none; font-weight: 750; font-size: .92rem;
+      cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .btn-primary { color: white; background: var(--blue); border-color: var(--blue); }
+    .btn-primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+    .metrics { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 34px; }
+    .metric { background: white; border: 1px solid var(--line); border-radius: 13px; padding: 18px; }
+    .metric strong { display: block; color: var(--ink); font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -.04em; }
+    .metric span { display: block; color: var(--muted); font-size: .82rem; margin-top: 6px; line-height: 1.4; }
+    .about-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 54px; align-items: start; margin-top: 32px; }
+    .about-copy h3 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); line-height: 1.35; max-width: 480px; }
+    .about-copy p { color: var(--muted); line-height: 1.85; }
+    .about-process { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: 0 8px 24px rgba(20,39,68,.04); }
+    .process-list { list-style: none; padding: 0; margin: 22px 0 0; }
+    .process-list li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .process-list li:first-child { border-top: 0; padding-top: 0; }
+    .step-no { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--blue-pale); color: var(--blue); font-size: .78rem; font-weight: 850; }
+    .process-list b { display: block; color: var(--ink); font-size: .96rem; margin-bottom: 3px; }
+    .process-list span:last-child { color: var(--muted); font-size: .88rem; line-height: 1.55; }
+    .skill-grid, .project-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 32px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; min-width: 0; }
+    .card p { color: var(--muted); }
+    .card-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 11px; background: var(--blue-pale); color: var(--blue); font-weight: 850; margin-bottom: 18px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tags span { background: #f7f9fc; color: #42516a; border: 1px solid var(--line); padding: 5px 9px; border-radius: 7px; font-size: .77rem; line-height: 1.35; }
+    .experience-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+    .role-line { color: var(--muted); margin-top: 8px; }
+    .role-line strong { color: var(--ink); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 16px; }
+    .tab { border: 1px solid var(--line); background: white; color: var(--ink-soft); border-radius: 999px; padding: 9px 15px; font: inherit; font-size: .86rem; font-weight: 750; cursor: pointer; }
+    .tab[aria-selected="true"] { background: var(--ink); color: white; border-color: var(--ink); }
+    .experience-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(22px,3vw,32px); }
+    .experience-card[hidden], .case-view[hidden], .main-view[hidden] { display: none !important; }
+    .experience-card .context { padding: 14px 16px; background: var(--surface); border-left: 3px solid var(--blue); border-radius: 0 9px 9px 0; color: var(--muted); margin: 18px 0; }
+    .experience-card h4 { margin-top: 22px; font-size: .94rem; }
+    .experience-card ul { padding-left: 20px; margin: 10px 0 0; }
+    .experience-card li { margin: 8px 0; }
+    .result-strip { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 15px 17px; background: var(--blue-pale); border-radius: 10px; color: var(--ink); font-weight: 750; }
+    .result-strip span { color: var(--blue); font-size: 1.25rem; }
+    .project-card { display: flex; flex-direction: column; }
+    .project-type { color: var(--blue); font-size: .75rem; font-weight: 850; text-transform: uppercase; letter-spacing: .1em; }
+    .project-card h3 { margin-top: 10px; }
+    .project-stat { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .project-stat strong { display: block; color: var(--ink); font-size: 1.8rem; line-height: 1.2; }
+    .project-stat span { color: var(--muted); font-size: .83rem; }
+    .project-card .actions { margin-top: auto; padding-top: 22px; }
+    .placeholder { color: #8a5b13; background: #fff6e6; border-radius: 6px; padding: 3px 7px; font-size: .8rem; display: inline-block; margin-top: 12px; }
+    .education-card { display: flex; align-items: center; gap: 20px; max-width: 680px; background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .education-mark { width: 54px; height: 54px; flex: 0 0 54px; display: grid; place-items: center; border-radius: 13px; background: var(--blue-pale); color: var(--blue); font-weight: 900; }
+    .contact-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; padding: 34px; background: linear-gradient(135deg,#172f50,#245c9e); color: white; border-radius: 20px; }
+    .contact-panel h2 { color: white; }
+    .contact-panel p { color: #dce8f6; max-width: 570px; }
+    .contact-panel .btn { background: white; border-color: white; color: var(--ink); }
+    .contact-panel .btn-primary { background: #dceaff; color: #17345b; border-color: #dceaff; }
+    .contact-email { color: white; font-weight: 750; text-decoration: none; display: inline-block; margin-top: 12px; }
+    .case-view { padding: 58px 0 88px; }
+    .back-link { display: inline-block; margin-bottom: 26px; text-decoration: none; font-weight: 750; }
+    .case-title { max-width: 850px; margin-bottom: 28px; }
+    .case-row { display: grid; grid-template-columns: 190px 1fr; gap: 24px; border-top: 1px solid var(--line); padding: 22px 0; }
+    .case-row h3 { font-size: 1rem; }
+    .case-row > div { color: var(--muted); }
+    .case-row ul { margin-top: 0; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-panel { min-height: 220px; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .skill-grid, .project-grid { grid-template-columns: repeat(2,1fr); }
+      .metrics { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .section { padding: 64px 0; }
+      .hero { padding: 72px 0 60px; }
+      .menu-toggle { display: inline-flex; }
+      .nav { min-height: 66px; flex-wrap: wrap; padding: 10px 0; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 6px 0 10px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 10px 0; border-top: 1px solid var(--line); }
+      .skill-grid, .project-grid { grid-template-columns: 1fr; }
+      .metrics { gap: 10px; }
+      .metric { padding: 14px; }
+      .tabs { display: grid; grid-template-columns: repeat(2,1fr); }
+      .tab { border-radius: 9px; }
+      .contact-panel { grid-template-columns: 1fr; padding: 26px; }
+      .case-row { grid-template-columns: 1fr; gap: 8px; }
+      .education-card { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+      .scatter-visual { display: none; }
+      .hero h1 .headline-phrase { opacity: 1; clip-path: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainView" class="main-view">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-note">Data Analyst · Chennai, India</div>
+            <p class="eyebrow">DATA ANALYTICS & BUSINESS INTELLIGENCE</p>
+            <div class="scatter-visual" aria-hidden="true">
+              <span class="metric-token token-one">CTR</span>
+              <span class="metric-token token-two">ROAS</span>
+              <span class="metric-token token-three">LEADS</span>
+              <span class="metric-token token-four">42%</span>
+              <span class="direction-arrow"></span>
+            </div>
+            <h1>Hi, I'm Rakesh S.<br><span class="headline-phrase">I turn scattered metrics into clear business direction.</span></h1>
+            <p class="hero-lead">
+              Data Analyst with ~2 years of experience helping teams track performance and spot opportunities
+              across marketing, operations, content, and sales—using SQL, Power BI, and Excel to turn complex
+              numbers into practical next steps.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">→</span></a>
+              <a class="btn" href="resume.pdf" download="Rakesh_S_Resume.pdf">Download resume</a>
+              <a class="btn" href="https://www.linkedin.com/in/rakeshnaidu18" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+          </div>
+          <aside class="hero-panel" aria-label="Professional focus">
+            <div>
+              <div class="panel-label">MY FOCUS</div>
+              <strong>From metrics to outcomes.</strong>
+              <p>Going beyond static reporting to help teams spot opportunities and act faster.</p>
+            </div>
+            <div class="panel-bottom">Power BI&nbsp; · &nbsp;SQL&nbsp; · &nbsp;Excel&nbsp; · &nbsp;Python&nbsp; · &nbsp;Zoho CRM&nbsp; · &nbsp;Google Analytics</div>
+          </aside>
+        </div>
+
+        <div class="metrics" aria-label="Selected experience and project metrics">
+          <div class="metric"><strong>1.5+</strong><span>Years of data analytics experience</span></div>
+          <div class="metric"><strong>9</strong><span>YouTube channels brought into one reporting view</span></div>
+          <div class="metric"><strong>100K</strong><span>Subscribers reached by a channel in five months</span></div>
+          <div class="metric"><strong>25% → 15%</strong><span>Average daily missed-call rate reported</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section section-soft" id="about">
+      <div class="wrap">
+        <p class="eyebrow">A LITTLE ABOUT ME</p>
+        <h2>About me</h2>
+        <p class="section-intro">I enjoy turning business questions into structured analysis, clear reporting and practical recommendations.</p>
+        <div class="about-grid">
+          <div class="about-copy">
+            <h3>Turning business data into meaningful insights.</h3>
+            <p>
+              I am a Data Analyst at Veranda RACE, where I collaborate with marketing, operations,
+              HR and management teams on data-driven reporting.
+            </p>
+            <p>
+              My work includes integrating data from multiple business platforms, developing Power BI
+              dashboards, preparing analytical reports and identifying opportunities to improve business
+              performance.
+            </p>
+            <p>
+              I work across the analytics lifecycle — from understanding stakeholder requirements and
+              preparing raw data to analysing performance, presenting findings and supporting follow-up
+              actions.
+            </p>
+          </div>
+          <div class="about-process">
+            <h3>How I approach analytics</h3>
+            <ol class="process-list">
+              <li><span class="step-no">01</span><span><b>Understand</b>Clarify the business question, stakeholder needs and decision to support.</span></li>
+              <li><span class="step-no">02</span><span><b>Prepare</b>Collect, clean, validate and transform data from relevant sources.</span></li>
+              <li><span class="step-no">03</span><span><b>Analyse</b>Explore patterns, trends, segments, exceptions and performance drivers.</span></li>
+              <li><span class="step-no">04</span><span><b>Communicate</b>Build clear dashboards and explain findings in business language.</span></li>
+              <li><span class="step-no">05</span><span><b>Recommend</b>Translate findings into practical actions and measurable follow-up.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <p class="eyebrow">CAPABILITIES</p>
+        <h2>Skills & tools</h2>
+        <p class="section-intro">A mix of analytical, reporting and business-platform skills used to prepare data, understand performance and communicate insights.</p>
+        <div class="skill-grid">
+          <article class="card">
+            <div class="card-icon">SQL</div>
+            <h3>SQL & programming</h3>
+            <p>Querying, combining and shaping data for analysis.</p>
+            <div class="tags"><span>SQL</span><span>Joins</span><span>CTEs</span><span>Subqueries</span><span>Aggregations</span><span>Window functions</span><span>Python</span><span>Pandas</span><span>NumPy</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon">BI</div>
+            <h3>Business intelligence</h3>
+            <p>Developing dashboards and reporting views for business users.</p>
+            <div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Data modelling</span><span>Dashboard development</span><span>RLS</span><span>Zoho Analytics</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon">ETL</div>
+            <h3>Data preparation</h3>
+            <p>Making data from multiple sources consistent and report-ready.</p>
+            <div class="tags"><span>Data cleaning</span><span>Validation</span><span>Data integration</span><span>ETL workflows</span><span>Data quality checks</span><span>Data governance</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon">BA</div>
+            <h3>Business analytics</h3>
+            <p>Reviewing trends and performance across business functions.</p>
+            <div class="tags"><span>Marketing funnel</span><span>Sales funnel</span><span>CPL</span><span>CAC</span><span>ROAS</span><span>Trend analysis</span><span>MoM / YoY</span><span>Operations reporting</span><span>Employee reporting</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon">XLS</div>
+            <h3>Spreadsheet analytics</h3>
+            <p>Analysing, summarising and automating spreadsheet-based reporting.</p>
+            <div class="tags"><span>Microsoft Excel</span><span>Pivot Tables</span><span>Power Query</span><span>Power Pivot</span><span>XLOOKUP</span><span>INDEX-MATCH</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon">CRM</div>
+            <h3>Business platforms</h3>
+            <p>Working with business systems that support reporting and analysis.</p>
+            <div class="tags"><span>Zoho CRM</span><span>Google Ads</span><span>Meta Ads</span><span>Google Analytics</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section section-soft" id="experience">
+      <div class="wrap">
+        <div class="experience-heading">
+          <div>
+            <p class="eyebrow">PROFESSIONAL JOURNEY</p>
+            <h2>Experience</h2>
+            <p class="role-line"><strong>Data Analyst · Veranda RACE</strong> &nbsp;|&nbsp; Chennai, Tamil Nadu &nbsp;|&nbsp; May 2025 – Present</p>
+          </div>
+        </div>
+        <p class="section-intro">Selected work across marketing, call operations, content performance and HR reporting. Choose an area to explore the business context and contribution.</p>
+
+        <div class="tabs" role="tablist" aria-label="Experience areas">
+          <button class="tab" type="button" role="tab" id="tab-marketing" aria-controls="panel-marketing" aria-selected="true" data-tab="marketing">Marketing analytics</button>
+          <button class="tab" type="button" role="tab" id="tab-calls" aria-controls="panel-calls" aria-selected="false" data-tab="calls" tabindex="-1">Call operations</button>
+          <button class="tab" type="button" role="tab" id="tab-content" aria-controls="panel-content" aria-selected="false" data-tab="content" tabindex="-1">Content analytics</button>
+          <button class="tab" type="button" role="tab" id="tab-hr" aria-controls="panel-hr" aria-selected="false" data-tab="hr" tabindex="-1">HR & sales reporting</button>
+        </div>
+
+        <article class="experience-card" id="panel-marketing" role="tabpanel" aria-labelledby="tab-marketing" data-panel="marketing">
+          <h3>Marketing analytics & campaign performance</h3>
+          <div class="context"><strong>Business context:</strong> The marketing team needed a consolidated view of funnel and campaign performance across Digital Marketing, Social Media and Organic channels.</div>
+          <h4>My contribution</h4>
+          <ul>
+            <li>Built Power BI dashboards to track the sales funnel, lead trends and conversion performance across marketing channels.</li>
+            <li>Connected Google Ads and Meta Ads data to report campaign-level CPL, CAC, ROAS and lead performance.</li>
+            <li>Combined marketing reports into one dashboard and configured Row-Level Security (RLS) so users could view information relevant to their roles.</li>
+            <li>Added month-over-month and year-over-year comparisons to help stakeholders understand changes in campaign performance, lead volume and conversion.</li>
+          </ul>
+          <div class="tags"><span>Power BI</span><span>Google Ads</span><span>Meta Ads</span><span>RLS</span><span>Marketing analytics</span></div>
+          <div class="result-strip"><span>↗</span> Consolidated marketing reporting into one dashboard with role-based access.</div>
+        </article>
+
+        <article class="experience-card" id="panel-calls" role="tabpanel" aria-labelledby="tab-calls" data-panel="calls" hidden>
+          <h3>Operations & call analytics</h3>
+          <div class="context"><strong>Business context:</strong> Teams needed to monitor call volumes, missed calls and how customer conversations were being handled.</div>
+          <h4>My contribution</h4>
+          <ul>
+            <li>Created a call performance dashboard with branch-, state- and source-level views to track call volumes, trends and missed calls.</li>
+            <li>Included AI call-analysis metrics to help the team review call quality and understand customer conversations.</li>
+            <li>Used reporting to make missed-call performance more visible to the operations team.</li>
+          </ul>
+          <div class="tags"><span>Call analytics</span><span>Power BI</span><span>Operations reporting</span><span>AI call analysis metrics</span></div>
+          <div class="result-strip"><span>↘</span> Average daily missed-call rate reduced from approximately 25% to 15%.</div>
+        </article>
+
+        <article class="experience-card" id="panel-content" role="tabpanel" aria-labelledby="tab-content" data-panel="content" hidden>
+          <h3>Content & media analytics</h3>
+          <div class="context"><strong>Business context:</strong> Performance across nine YouTube channels needed to be reviewed and compared in one place.</div>
+          <h4>My contribution</h4>
+          <ul>
+            <li>Integrated data from nine YouTube channels into a single reporting view.</li>
+            <li>Built dashboards to compare faculty- and content-level performance, including views, subscriber growth, likes and comments.</li>
+            <li>Shared content-performance findings and recommendations with management.</li>
+          </ul>
+          <div class="tags"><span>Data integration</span><span>Dashboard development</span><span>Content analytics</span></div>
+          <div class="result-strip"><span>↗</span> One channel reached 100K subscribers within five months during the period.</div>
+        </article>
+
+        <article class="experience-card" id="panel-hr" role="tabpanel" aria-labelledby="tab-hr" data-panel="hr" hidden>
+          <h3>HR & sales performance reporting</h3>
+          <div class="context"><strong>Business context:</strong> HR needed a consistent way to review individual and team sales performance.</div>
+          <h4>My contribution</h4>
+          <ul>
+            <li>Built a dashboard for HR to review individual sales-employee and team performance.</li>
+            <li>Provided reporting information to support performance reviews and incentive allocation.</li>
+            <li>Moved the monthly performance report from a manual process to a dashboard, giving HR and management a consistent place to review available figures.</li>
+          </ul>
+          <div class="tags"><span>HR dashboard</span><span>Sales reporting</span><span>Monthly reporting</span></div>
+          <div class="result-strip"><span>✓</span> Monthly performance reporting moved from a manual report to a dashboard.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="wrap">
+        <p class="eyebrow">SELECTED WORK</p>
+        <h2>Featured project</h2>
+        <p class="section-intro">An independent analytics project demonstrating data modelling, DAX and customer segmentation in Power BI.</p>
+        <div class="project-grid">
+          <article class="card project-card">
+            <div class="project-type">E-commerce · Independent project</div>
+            <h3>Customer retention & RFM segmentation</h3>
+            <p>Which customers have gone inactive, how do customer groups differ, and where could retention efforts be focused?</p>
+            <div class="tags"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Data modelling</span></div>
+            <div class="project-stat"><strong>$3.11M</strong><span>Net sales analysed</span></div>
+            <p class="small muted">9,607 registered customers included in the analysis.</p>
+            <span class="placeholder">Dashboard screenshots to be added</span>
+            <div class="actions">
+              <a class="btn btn-primary" href="#case-rfm">Read case study →</a>
+              <a class="btn" href="https://app.powerbi.com/view?r=eyJrIjoiODE4MDVlM2UtNjk1MC00YWZmLTkwNTItZWQ0M2M4NDZiNGU4IiwidCI6IjM2OTAwNmIzLTUwMWYtNDcyZS05MmYxLTdjYWNlNGI5NWM1NSJ9" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a>
+            </div>
+          </article>
+        </div>
+        <p class="small muted" style="margin-top:20px;">Add your other completed Power BI, SQL and Excel projects here as individual case studies when their screenshots, datasets and findings are ready.</p>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section section-soft" id="education">
+      <div class="wrap">
+        <p class="eyebrow">ACADEMIC BACKGROUND</p>
+        <h2>Education</h2>
+        <div class="education-card">
+          <div class="education-mark">BSc</div>
+          <div>
+            <h3>B.Sc. Computer Science</h3>
+            <p class="muted">SRM University, Chennai</p>
+            <p class="small muted">2018 – 2021</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow" style="color:#b8d6fa;">LET'S CONNECT</p>
+            <h2>Have a data challenge?</h2>
+            <p>I'm interested in connecting with teams looking to turn business data into clear reporting, useful insights and better decisions.</p>
+            <a class="contact-email" href="mailto:rakeshnaidu.sk@gmail.com">rakeshnaidu.sk@gmail.com</a>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:rakeshnaidu.sk@gmail.com">Email me</a>
+            <a class="btn" href="https://www.linkedin.com/in/rakeshnaidu18" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <button class="btn" type="button" id="copyEmail">Copy email</button>
+            <a class="btn" href="resume.pdf" download="Rakesh_S_Resume.pdf">Resume ↓</a>
+          </div>
+        </div>
+        <p id="copyStatus" class="small muted" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PROJECT CASE STUDY VIEW -->
+  <article class="case-view wrap" id="case-rfm" hidden>
+    <a class="back-link" href="#projects">← Back to projects</a>
+    <p class="eyebrow">INDEPENDENT PROJECT · CASE STUDY</p>
+    <h1 class="case-title">E-commerce customer retention & RFM segmentation</h1>
+    <p class="section-intro">A three-page Power BI dashboard exploring transaction patterns, customer value segments and retention opportunities.</p>
+
+    <div class="case-row"><h3>Business problem</h3><div>E-commerce businesses need to understand purchasing behaviour, identify inactive customers and find opportunities to improve retention.</div></div>
+    <div class="case-row"><h3>Objective</h3><div>Identify customer-value segments and accounts that may need retention attention.</div></div>
+    <div class="case-row"><h3>Dataset</h3><div>$3.11M in net sales and 9,607 registered customers. <span class="placeholder">Add dataset source, analysis period, row count and table details</span></div></div>
+    <div class="case-row"><h3>Tools</h3><div>Power BI, DAX, Power Query and data modelling.</div></div>
+    <div class="case-row"><h3>Preparation & model</h3><div>Data was cleaned and transformed in Power Query. The model uses a star-schema structure with a date table. RFM scores were calculated in DAX and used to group customers into segments.</div></div>
+    <div class="case-row">
+      <h3>Key metrics</h3>
+      <div>
+        <ul>
+          <li><strong>Recency:</strong> Days since the most recent purchase, as of the analysis date.</li>
+          <li><strong>Frequency:</strong> Number of purchases in the observation period.</li>
+          <li><strong>Monetary:</strong> Customer spend in the observation period.</li>
+          <li><strong>Repeat purchase rate:</strong> Customers with more than one purchase divided by customers in the cohort, multiplied by 100.</li>
+          <li><strong>Churn risk and customer lifetime value:</strong> Measures included in the dashboard; add their exact calculation definitions before publishing.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="case-row"><h3>Key finding</h3><div>3,593 inactive accounts, with $1.16M in revenue associated with them. This is not a measure of recoverable or lost revenue.</div></div>
+    <div class="case-row"><h3>Recommendations</h3><div><ul><li>Prioritise high-value customers for retention.</li><li>Run targeted reactivation campaigns.</li><li>Monitor repeat purchasing.</li><li>Use customer segments to guide campaign targeting.</li></ul></div></div>
+    <div class="case-row"><h3>Outcome & limitations</h3><div>The deliverable is the Power BI dashboard. The recommendations have not been tested, so no realised business impact is claimed.</div></div>
+    <div class="case-row"><h3>Dashboard</h3><div><a class="btn btn-primary" href="https://app.powerbi.com/view?r=eyJrIjoiODE4MDVlM2UtNjk1MC00YWZmLTkwNTItZWQ0M2M4NDZiNGU4IiwidCI6IjM2OTAwNmIzLTUwMWYtNDcyZS05MmYxLTdjYWNlNGI5NWM1NSJ9" target="_blank" rel="noopener noreferrer">Open live Power BI dashboard ↗</a><p class="small muted">Add clear screenshots of the report pages to make this case study stronger.</p></div></div>
+  </article>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Rakesh S · Data Analyst</span>
+      <span>Built to present data, insights and business impact.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const mainView = document.getElementById("mainView");
+    const caseView = document.getElementById("case-rfm");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Accessible experience tabs
+    const tabs = [...document.querySelectorAll("[data-tab]")];
+    const panels = [...document.querySelectorAll("[data-panel]")];
+
+    function activateTab(name, moveFocus = false) {
+      tabs.forEach(tab => {
+        const selected = tab.dataset.tab === name;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (selected && moveFocus) tab.focus();
+      });
+      panels.forEach(panel => {
+        panel.hidden = panel.dataset.panel !== name;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateTab(tab.dataset.tab));
+      tab.addEventListener("keydown", event => {
+        let nextIndex = index;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else return;
+        event.preventDefault();
+        activateTab(tabs[nextIndex].dataset.tab, true);
+      });
+    });
+
+    // Switch between the main portfolio and project case study
+    function route() {
+      const hash = window.location.hash;
+      const showCase = hash === "#case-rfm";
+      mainView.hidden = showCase;
+      caseView.hidden = !showCase;
+
+      if (showCase) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+        caseView.querySelector("h1").setAttribute("tabindex", "-1");
+        caseView.querySelector("h1").focus({ preventScroll: true });
+      } else if (hash && document.querySelector(hash)) {
+        document.querySelector(hash).scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    window.addEventListener("hashchange", route);
+    route();
+
+    // Copy email address
+    const copyButton = document.getElementById("copyEmail");
+    const copyStatus = document.getElementById("copyStatus");
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("rakeshnaidu.sk@gmail.com");
+        copyStatus.textContent = "Email address copied.";
+      } catch {
+        copyStatus.textContent = "Please copy the email address shown above.";
+      }
+    });
+
+    // Active navigation link
+    const navItems = [...navLinks.querySelectorAll("a")];
+    const sections = [...document.querySelectorAll("main section[id]")];
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navItems.forEach(link => {
+              link.setAttribute("aria-current", String(link.hash === "#" + entry.target.id));
+            });
+          }
+        });
+      }, { rootMargin: "-25% 0px -65% 0px" });
+
+      sections.forEach(section => observer.observe(section));
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
